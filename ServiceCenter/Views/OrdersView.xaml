@@ -1,0 +1,65 @@
+﻿<UserControl x:Class="ServiceCenter.Views.OrdersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="10">
+        <!-- Кнопки управления -->
+        <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <Button Content="Новый заказ" Command="{Binding CreateCommand}" Margin="0,0,5,5" Padding="10,5"/>
+            <Button Content="Изменить" Command="{Binding EditCommand}" Margin="0,0,5,5" Padding="10,5"/>
+            <Button Content="Отменить" Command="{Binding CancelCommand}" Margin="0,0,5,5" Padding="10,5"/>
+            <Button Content="Сменить статус" Command="{Binding ChangeStatusCommand}" Margin="0,0,5,5" Padding="10,5"/>
+            <Button Content="Квитанция" Command="{Binding PrintReceiptCommand}" Margin="0,0,5,5" Padding="10,5"/>
+            <Button Content="Акт" Command="{Binding PrintActCommand}" Margin="0,0,5,5" Padding="10,5"/>
+            <Button Content="Обновить" Command="{Binding RefreshCommand}" Margin="0,0,5,5" Padding="10,5"/>
+        </WrapPanel>
+
+        <!-- Фильтры: адаптивная сетка -->
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" Text="Статус:" VerticalAlignment="Center"/>
+            <ComboBox Grid.Column="1" ItemsSource="{Binding Statuses}" SelectedItem="{Binding SelectedStatus}"/>
+
+            <TextBlock Grid.Column="3" Text="Клиент:" VerticalAlignment="Center"/>
+            <ComboBox Grid.Column="4" ItemsSource="{Binding Clients}" SelectedValuePath="Id" SelectedValue="{Binding SelectedClientId}"/>
+
+            <TextBlock Grid.Column="6" Text="С:" VerticalAlignment="Center"/>
+            <DatePicker Grid.Column="7" SelectedDate="{Binding DateFrom}"/>
+
+            <TextBlock Grid.Column="9" Text="По:" VerticalAlignment="Center"/>
+            <DatePicker Grid.Column="10" SelectedDate="{Binding DateTo}"/>
+
+            <TextBlock Grid.Column="12" Text="Поиск:" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="13" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Padding="6,4"/>
+        </Grid>
+
+        <!-- Таблица заказов -->
+        <DataGrid ItemsSource="{Binding Orders}" SelectedItem="{Binding SelectedOrder}"
+                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding Number}" Width="120"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding DateText}" Width="80"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="*"/>
+                <DataGridTextColumn Header="Телефон" Binding="{Binding ClientPhone}" Width="100"/>
+                <DataGridTextColumn Header="Устройство" Binding="{Binding DeviceInfo}" Width="*"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="120"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding TotalSum, StringFormat=N2}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

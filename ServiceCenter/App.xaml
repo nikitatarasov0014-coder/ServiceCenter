@@ -1,0 +1,86 @@
+﻿<Application x:Class="ServiceCenter.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="Views/LoginWindow.xaml">
+	<Application.Resources>
+
+		<!-- ===== ЦВЕТОВАЯ ПАЛИТРА ===== -->
+
+		<!-- Основные цвета -->
+		<Color x:Key="HeaderColor">#2196F3</Color>
+		<Color x:Key="ActiveMenuColor">#BBDEFB</Color>
+		<Color x:Key="SidebarBgColor">#FFFFFF</Color>
+		<Color x:Key="WorkspaceBgColor">#F5F5F5</Color>
+		<Color x:Key="ColumnHeaderColor">#E8E8E8</Color>
+		<Color x:Key="BorderColor">#CCCCCC</Color>
+		<Color x:Key="TextColor">#000000</Color>
+		<Color x:Key="MutedTextColor">#666666</Color>
+		<Color x:Key="ButtonColor">#F0F0F0</Color>
+		<Color x:Key="LogoutButtonColor">#E0E0E0</Color>
+		<Color x:Key="SelectedRowColor">#CCE5FF</Color>
+
+		<!-- Кисти -->
+		<SolidColorBrush x:Key="HeaderBrush" Color="{StaticResource HeaderColor}"/>
+		<SolidColorBrush x:Key="ActiveMenuBrush" Color="{StaticResource ActiveMenuColor}"/>
+		<SolidColorBrush x:Key="SidebarBgBrush" Color="{StaticResource SidebarBgColor}"/>
+		<SolidColorBrush x:Key="WorkspaceBgBrush" Color="{StaticResource WorkspaceBgColor}"/>
+		<SolidColorBrush x:Key="ColumnHeaderBrush" Color="{StaticResource ColumnHeaderColor}"/>
+		<SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+		<SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}"/>
+		<SolidColorBrush x:Key="MutedBrush" Color="{StaticResource MutedTextColor}"/>
+		<SolidColorBrush x:Key="ButtonBrush" Color="{StaticResource ButtonColor}"/>
+		<SolidColorBrush x:Key="LogoutButtonBrush" Color="{StaticResource LogoutButtonColor}"/>
+		<SolidColorBrush x:Key="SelectedRowBrush" Color="{StaticResource SelectedRowColor}"/>
+
+		<!-- ===== СТИЛИ ===== -->
+
+		<!-- Базовый стиль кнопки -->
+		<Style x:Key="BaseButtonStyle" TargetType="Button">
+			<Setter Property="Padding" Value="12,6"/>
+			<Setter Property="Margin" Value="4,2"/>
+			<Setter Property="MinHeight" Value="30"/>
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+
+		<!-- Стиль для DataGrid -->
+		<Style TargetType="DataGrid">
+			<Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="GridLinesVisibility" Value="All"/>
+			<Setter Property="HeadersVisibility" Value="Column"/>
+			<Setter Property="AutoGenerateColumns" Value="False"/>
+			<Setter Property="IsReadOnly" Value="True"/>
+			<Setter Property="SelectionMode" Value="Single"/>
+			<Setter Property="SelectionUnit" Value="FullRow"/>
+		</Style>
+
+		<!-- Стиль заголовка столбца DataGrid -->
+		<Style TargetType="DataGridColumnHeader">
+			<Setter Property="Background" Value="{StaticResource ColumnHeaderBrush}"/>
+			<Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+			<Setter Property="BorderThickness" Value="0,0,1,1"/>
+			<Setter Property="Padding" Value="8,6"/>
+			<Setter Property="FontWeight" Value="Bold"/>
+		</Style>
+
+		<!-- Стиль TextBox -->
+		<Style TargetType="TextBox">
+			<Setter Property="Padding" Value="6,4"/>
+			<Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+			<Setter Property="BorderThickness" Value="1"/>
+		</Style>
+
+		<!-- Стиль ComboBox -->
+		<Style TargetType="ComboBox">
+			<Setter Property="Padding" Value="6,4"/>
+			<Setter Property="MinHeight" Value="30"/>
+		</Style>
+
+		<!-- Стиль Label -->
+		<Style TargetType="Label">
+			<Setter Property="Padding" Value="0,2"/>
+			<Setter Property="VerticalContentAlignment" Value="Center"/>
+		</Style>
+
+	</Application.Resources>
+</Application>

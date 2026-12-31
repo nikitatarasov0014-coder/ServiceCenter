@@ -1,0 +1,110 @@
+﻿<Window x:Class="ServiceCenter.Views.OrderEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказ-наряд" Height="750" Width="950"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Блок КЛИЕНТ -->
+        <GroupBox Grid.Row="0" Header="Клиент" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="ФИО клиента:" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" Text="{Binding ClientFullName, UpdateSourceTrigger=PropertyChanged}" Padding="5"/>
+
+                <TextBlock Grid.Column="3" Text="Телефон:" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="4" Text="{Binding ClientPhone, UpdateSourceTrigger=PropertyChanged}" Padding="5"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Блок УСТРОЙСТВО -->
+        <GroupBox Grid.Row="1" Header="Устройство и дефект" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Дата приёмки:" VerticalAlignment="Center"/>
+                <DatePicker Grid.Row="0" Grid.Column="1" SelectedDate="{Binding Date}"/>
+
+                <TextBlock Grid.Row="0" Grid.Column="3" Text="Тип устройства:" VerticalAlignment="Center"/>
+                <ComboBox Grid.Row="0" Grid.Column="4" ItemsSource="{Binding DeviceTypes}"
+                          SelectedItem="{Binding DeviceType}"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Модель:" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding DeviceModel, UpdateSourceTrigger=PropertyChanged}" Padding="5"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="3" Text="Серийный номер:" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="2" Grid.Column="4" Text="{Binding SerialNumber, UpdateSourceTrigger=PropertyChanged}" Padding="5"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="Гарантия (мес.):" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding WarrantyMonths, UpdateSourceTrigger=PropertyChanged}" Padding="5"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="3" Text="Комплектация:" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="4" Grid.Column="4" Text="{Binding Complectation, UpdateSourceTrigger=PropertyChanged}" Padding="5"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Блок НЕИСПРАВНОСТЬ + РАБОТЫ/ЗАПЧАСТИ -->
+        <GroupBox Grid.Row="2" Header="Заявленный дефект и состав работ">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                    <TextBlock Text="Неисправность (описание):" Margin="0,0,0,5"/>
+                    <TextBox Text="{Binding Defect, UpdateSourceTrigger=PropertyChanged}"
+                             AcceptsReturn="True" Height="60" VerticalScrollBarVisibility="Auto" Padding="5"/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                    <ComboBox ItemsSource="{Binding Services}" DisplayMemberPath="Name"
+                              SelectedItem="{Binding SelectedService}" Width="250" Margin="0,0,10,0"/>
+                    <Button Content="Добавить работу" Command="{Binding AddServiceCommand}" Margin="0,0,20,0" Padding="10,5"/>
+                    <ComboBox ItemsSource="{Binding SpareParts}" DisplayMemberPath="Name"
+                              SelectedItem="{Binding SelectedSparePart}" Width="250" Margin="0,0,10,0"/>
+                    <Button Content="Добавить запчасть" Command="{Binding AddPartCommand}" Padding="10,5"/>
+                </StackPanel>
+
+                <DataGrid ItemsSource="{Binding Items}" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Тип" Binding="{Binding ItemType}" Width="80"/>
+                        <DataGridTextColumn Header="Наименование" Binding="{Binding Description}" Width="*"/>
+                        <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="60"/>
+                        <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat=N2}" Width="80"/>
+                        <DataGridTextColumn Header="Сумма" Binding="{Binding Sum, StringFormat=N2}" Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </GroupBox>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <TextBlock Text="Итого:" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="14" FontWeight="Bold"/>
+            <TextBlock Text="{Binding TotalSum, StringFormat=N2}" VerticalAlignment="Center" Margin="0,0,20,0" FontSize="14" FontWeight="Bold"/>
+            <Button Content="Сохранить" Command="{Binding SaveCommand}" Width="100" Padding="10,5" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Command="{Binding CancelCommand}" Width="100" Padding="10,5"/>
+        </StackPanel>
+    </Grid>
+</Window>
